@@ -1459,32 +1459,68 @@ async function callRealGeminiAgent({ agent, input, serviceTier = 'pro', apiKey =
 
   try {
     let response;
-let data = {};
+    let data = {};
+    const maxAttempts = 3;
 
-const maxAttempts = 3;
-
-for (let attempt = 0; attempt < maxAttempts; attempt++) {
-  response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(cleanKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: controller.signal,
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: buildSystemPromptForAgent(agent, serviceTier) }]
-        },
-        contents: [
-          {
-            parts: [{ text: input }]
-          }
-        ],
-        generationConfig: {
-          temperature: serviceTier === 'pro' ? 0.35 : 0.25
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(cleanKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: buildSystemPromptForAgent(agent, serviceTier) }]
+            },
+            contents: [
+              {
+                role: 'user',
+                parts: [{ text: String(input ?? '') }]
+              }
+            ],
+            generationConfig: {
+              temperature: serviceTier === 'pro' ? 0.35 : 0.25
+            }
+          })
         }
-      })
+      );
+
+      data = await response.json().catch(() => ({}));
+
+      if (response.ok) {
+        break;
+      }
+
+      const isRetryable = response.status === 429 || response.status >= 500;
+      if (!isRetryable || attempt === maxAttempts - 1) {
+        const googleMsg = data?.error?.message || `Erreur HTTP ${response.status}`;
+        throw new Error(`Appel IA refusé (${googleMsg})`);
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 600 * (attempt + 1)));
     }
-  );
+
+    const text = (data?.candidates?.[0]?.content?.parts || [])
+      .map(p => (typeof p?.text === 'string' ? p.text : ''))
+      .join('\n')
+      .trim();
+
+    if (!text) {
+      const finishReason = data?.candidates?.[0]?.finishReason || 'INCONNU';
+      throw new Error(`Réponse IA vide (raison : ${finishReason}).`);
+    }
+
+    return text;
+  } catch (err) {
+    if (err?.name === 'AbortError') {
+      throw new Error('Délai dépassé (60s) lors de l’appel à l’API Gemini.');
+    }
+    throw err;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
 
   data = await response.json().catch(() => ({}));
 
