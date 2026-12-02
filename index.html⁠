@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTOPILOT AI</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-2: #19202e;
+      --border: #263042;
+      --text: #eef2f7;
+      --muted: #9aa6bc;
+      --accent: #4f7cff;
+      --accent-hover: #3c69eb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    select, textarea, button {
+      font: inherit;
+    }
+
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      resize: vertical;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge.wait { color: #fbbf24; }
+    .badge.ok { color: #4ade80; }
+    .badge.err { color: #f87171; }
+
+    .output {
+      white-space: pre-wrap;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      min-height: 180px;
+      max-height: 460px;
+      overflow: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>AUTOPILOT AI</h1>
+        <p>Environnement multi-agents</p>
+      </div>
+      <div class="controls-top">
+        <select id="tierSelect" aria-label="Niveau d'accès">
+          <option value="pro" selected>Accès PRO</option>
+          <option value="standard">Accès Standard</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="card-title">Mission</h2>
+        <label for="agentSelect">Agent</label>
+        <select id="agentSelect" style="width: 100%; margin-bottom: 12px;">
+          <option value="01">01 AUTOPILOT — Coordinateur</option>
+          <option value="02">02 Business</option>
+          <option value="03">03 Finance</option>
+          <option value="04">04 Marketing</option>
+          <option value="05">05 Ressources humaines</option>
+          <option value="06">06 Juridique</option>
+          <option value="07">07 Développement</option>
+          <option value="08">08 Projets</option>
+          <option value="09">09 Service client</option>
+          <option value="10">10 Analyste</option>
+        </select>
+
+        <label for="missionInput">Cahier de mission</label>
+        <textarea id="missionInput" placeholder="Décrivez votre besoin ou votre mission..."></textarea>
+
+        <div class="actions">
+          <button id="runSingleBtn" class="btn-primary" type="button">Exécuter</button>
+          <button id="runMultiBtn" class="btn-secondary" type="button">Multi-Agents</button>
+          <button id="copyBtn" class="btn-secondary" type="button">Copier</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="status-bar">
+          <h2 class="card-title" style="margin: 0;">Résultat</h2>
+          <span id="statusBadge" class="badge wait">En attente</span>
+        </div>
+        <div id="outputBox" class="output">Aucun résultat pour le moment.</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const agentSelect = document.getElementById('agentSelect');
+    const tierSelect = document.getElementById('tierSelect');
+    const missionInput = document.getElementById('missionInput');
+    const outputBox = document.getElementById('outputBox');
+    const statusBadge = document.getElementById('statusBadge');
+    const runSingleBtn = document.getElementById('runSingleBtn');
+    const runMultiBtn = document.getElementById('runMultiBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    function setStatus(type, text) {
+      statusBadge.className = `badge ${type}`;
+      statusBadge.textContent = text;
+    }
+
+    function setBusy(busy) {
+      runSingleBtn.disabled = busy;
+      runMultiBtn.disabled = busy;
+    }
+
+    async function runMission(multiAgent) {
+      const mission = missionInput.value.trim();
+      if (!mission) {
+        setStatus('err', 'Saisie requise');
+        outputBox.textContent = 'Veuillez saisir une mission avant de lancer.';
+        return;
+      }
+
+      setBusy(true);
+      setStatus('wait', 'En cours...');
+      outputBox.textContent = 'Traitement en cours...';
+
+      try {
+        const res = await fetch('/api/studio/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            agentId: agentSelect.value,
+            tier: tierSelect.value,
+            mission,
+            multiAgent
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || `Erreur HTTP ${res.status}`);
+        }
+
+        outputBox.textContent = data.output || '';
+        setStatus('ok', `Terminée (${data.modelUsed || 'IA'})`);
+      } catch (err) {
+        outputBox.textContent = err?.message || 'Erreur inconnue.';
+        setStatus('err', 'En échec');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    runSingleBtn.addEventListener('click', () => runMission(false));
+    runMultiBtn.addEventListener('click', () => runMission(true));
+    copyBtn.addEventListener('click', async () => {
+      const text = outputBox.textContent || '';
+      if (!text.trim()) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus('ok', 'Copié');
+      } catch {
+        setStatus('wait', 'Copie manuelle');
+      }
+    });
+  </script>
+</body>
+</html>
