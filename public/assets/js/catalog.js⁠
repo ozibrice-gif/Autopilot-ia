@@ -1,0 +1,194 @@
+export const INITIAL_SERVICES_V2 = [
+  // --- SERVICES STANDARDS ---
+  {
+    id: 'std-redaction-courrier',
+    code: 'STD-01',
+    title: 'Rédaction de courrier ou lettre administrative',
+    tier: 'standard',
+    category: 'Rédaction et communication',
+    agentIds: ['09'],
+    description: 'Rédaction claire et structurée d’un courrier professionnel, administratif ou de confirmation.',
+    objective: 'Fournir un courrier prêt à relire et à envoyer.',
+    requiredInputs: 'Destinataire, objet, faits clés, ton souhaité, échéances ou pièces à joindre.',
+    expectedOutput: 'Projet de courrier structuré avec objet, corps clair et formule adaptée.',
+    indicativeTurnaround: 'Immédiat'
+  },
+  {
+    id: 'std-synthese-reformulation',
+    code: 'STD-02',
+    title: 'Synthèse, résumé ou reformulation de texte',
+    tier: 'standard',
+    category: 'Rédaction et communication',
+    agentIds: ['09', '01'],
+    description: 'Condensation d’un texte ou reformulation fluide tout en conservant le sens exact.',
+    objective: 'Gagner en clarté et en concision sans déformer le propos.',
+    requiredInputs: 'Texte source, longueur souhaitée ou points à mettre en avant.',
+    expectedOutput: 'Résumé ou version reformulée fidèle au texte d’origine.',
+    indicativeTurnaround: 'Immédiat'
+  },
+  {
+    id: 'std-calculs-tableau',
+    code: 'STD-03',
+    title: 'Calculs simples, pourcentages & tableau comparatif',
+    tier: 'standard',
+    category: 'Calculs et analyses simples',
+    agentIds: ['10'],
+    description: 'Vérification de calculs simples, pourcentages, estimations et mise en tableau.',
+    objective: 'Structurer des chiffres simples et comparer des options de base.',
+    requiredInputs: 'Données chiffrées, unités/devises, critères de comparaison.',
+    expectedOutput: 'Tableau clair et calculs vérifiés avec hypothèses explicitées.',
+    indicativeTurnaround: 'Immédiat'
+  },
+  {
+    id: 'std-organisation-action',
+    code: 'STD-04',
+    title: 'Organisation du travail & plan d’action simple',
+    tier: 'standard',
+    category: 'Assistance professionnelle',
+    agentIds: ['01'],
+    description: 'Structuration d’une liste de tâches, priorités et étapes simples.',
+    objective: 'Clarifier l’ordre des actions à mener.',
+    requiredInputs: 'Objectif, contraintes de temps ou ressources disponibles.',
+    expectedOutput: 'Plan d’action ordonné et points de suivi.',
+    indicativeTurnaround: 'Immédiat'
+  },
+
+  // --- SERVICES PROFESSIONNELS (PRO) ---
+  {
+    id: 'pro-business-plan',
+    code: 'PRO-BIZ-01',
+    title: 'Business plan, étude de marché & modèle économique',
+    tier: 'pro',
+    category: 'Business',
+    agentIds: ['02', '03', '04', '10', '01'],
+    description: 'Structuration d’un projet d’entreprise, marché cible, modèle économique, risques et viabilité.',
+    objective: 'Produire un dossier business structuré et argumenté.',
+    requiredInputs: 'Activité envisagée, zone géographique, cible, ressources, hypothèses de revenus/charges.',
+    expectedOutput: 'Business plan structuré distinguant faits, hypothèses et estimations.',
+    indicativeTurnaround: 'Multi-agents'
+  },
+  {
+    id: 'pro-finance-syscohada',
+    code: 'PRO-FIN-01',
+    title: 'Budget prévisionnel, trésorerie & contrôle SYSCOHADA',
+    tier: 'pro',
+    category: 'Finance et Comptabilité',
+    agentIds: ['03', '10'],
+    description: 'Élaboration de budgets, suivi de trésorerie, calcul de marges/TVA et contrôle d’écritures en partie double.',
+    objective: 'Fournir des tableaux financiers fiables et conformes au cadre indiqué (SYSCOHADA si applicable).',
+    requiredInputs: 'Données chiffrées, devise, période, pays/référentiel comptable, charges et encaissements.',
+    expectedOutput: 'Tableaux financiers, vérifications d’équilibre et observations de contrôle.',
+    indicativeTurnaround: 'Analyse approfondie'
+  },
+  {
+    id: 'pro-juridique-ohada',
+    code: 'PRO-JUR-01',
+    title: 'Analyse juridique, revue de contrat & cadre OHADA',
+    tier: 'pro',
+    category: 'Juridique',
+    agentIds: ['06', '10'],
+    description: 'Examen de clauses, identification des risques juridiques et rédaction de projets d’actes ou notes.',
+    objective: 'Éclairer les enjeux juridiques et proposer un projet structuré à valider.',
+    requiredInputs: 'Contexte, parties concernées, clauses ou texte à analyser, juridiction/espace OHADA.',
+    expectedOutput: 'Note d’analyse ou projet de document avec points d’incertitude et réserves d’usage.',
+    indicativeTurnaround: 'Analyse approfondie'
+  },
+  {
+    id: 'pro-rh-procedures',
+    code: 'PRO-RH-01',
+    title: 'Fiches de poste, procédures RH & cadre disciplinaire',
+    tier: 'pro',
+    category: 'Ressources humaines',
+    agentIds: ['05', '06'],
+    description: 'Rédaction de fiches de poste, procédures internes, plans de recrutement ou documents RH.',
+    objective: 'Formaliser des outils RH clairs et cohérents avec l’organisation.',
+    requiredInputs: 'Poste ou processus visé, responsabilités, contexte de l’équipe, pays si droit du travail concerné.',
+    expectedOutput: 'Document RH structuré prêt à être adapté et validé.',
+    indicativeTurnaround: 'Standard / Multi-agents'
+  },
+  {
+    id: 'pro-marketing-croissance',
+    code: 'PRO-MKT-01',
+    title: 'Stratégie marketing, offre commerciale & plan d’acquisition',
+    tier: 'pro',
+    category: 'Marketing et Ventes',
+    agentIds: ['04', '02'],
+    description: 'Positionnement, structuration d’offres, campagnes et leviers de fidélisation.',
+    objective: 'Déployer une stratégie commerciale et de communication cohérente.',
+    requiredInputs: 'Produit/service, clientèle cible, budget indicatif, canaux et objectifs.',
+    expectedOutput: 'Plan marketing & commercial structuré avec actions prioritaires.',
+    indicativeTurnaround: 'Analyse approfondie'
+  },
+  {
+    id: 'pro-dev-architecture',
+    code: 'PRO-DEV-01',
+    title: 'Architecture logicielle, API, débogage & code de production',
+    tier: 'pro',
+    category: 'Développement informatique',
+    agentIds: ['07', '10'],
+    description: 'Conception d’architecture, diagnostic d’erreurs, sécurisation d’API et génération de code propre.',
+    objective: 'Résoudre les blocages techniques et livrer une base fiable et maintenable.',
+    requiredInputs: 'Stack technique, extraits de code ou messages d’erreur, comportement attendu.',
+    expectedOutput: 'Diagnostic, architecture/code corrigé et plan de vérification.',
+    indicativeTurnaround: 'Analyse approfondie'
+  },
+  {
+    id: 'pro-gestion-projets',
+    code: 'PRO-PRJ-01',
+    title: 'Planification de projet, jalons, risques & suivi d’avancement',
+    tier: 'pro',
+    category: 'Gestion de projets',
+    agentIds: ['08', '01'],
+    description: 'Cadrage complet d’un projet multi-phases, répartition des tâches, délais et matrice de risques.',
+    objective: 'Piloter l’exécution d’un projet de bout en bout.',
+    requiredInputs: 'Périmètre, objectifs, échéances, ressources et contraintes.',
+    expectedOutput: 'Feuille de route structurée, jalons et plan de maîtrise des risques.',
+    indicativeTurnaround: 'Multi-agents'
+  },
+  {
+    id: 'pro-audit-analyste',
+    code: 'PRO-ANA-01',
+    title: 'Audit documentaire, détection d’incohérences & scénarios',
+    tier: 'pro',
+    category: 'Analyste',
+    agentIds: ['10', '01'],
+    description: 'Analyse croisée de documents ou données, repérage des contradictions et comparaison de scénarios.',
+    objective: 'Sécuriser la prise de décision avant validation finale.',
+    requiredInputs: 'Documents, données ou dossiers à comparer, critères d’évaluation.',
+    expectedOutput: 'Rapport d’analyse, écarts/incohérences relevés et recommandations.',
+    indicativeTurnaround: 'Analyse approfondie'
+  }
+];
+
+export function createCatalogManager(initialServices = INITIAL_SERVICES_V2) {
+  let services = Array.isArray(initialServices) ? [...initialServices] : [];
+
+  return {
+    list({ tier = 'all', category = 'all', includeInactive = false } = {}) {
+      return services.filter(srv => {
+        if (!includeInactive && srv.active === false) return false;
+        if (tier !== 'all' && srv.tier !== tier) return false;
+        if (category !== 'all' && srv.category !== category) return false;
+        return true;
+      });
+    },
+    getById(id) {
+      return services.find(srv => srv.id === id) || null;
+    },
+    addService(service) {
+      if (!service || !service.id || !service.title) {
+        throw new Error('Une prestation doit comporter au moins un identifiant et un titre.');
+      }
+      services = [...services.filter(s => s.id !== service.id), { active: true, ...service }];
+      return services;
+    },
+    updateService(id, patch) {
+      services = services.map(srv => (srv.id === id ? { ...srv, ...patch } : srv));
+      return services;
+    },
+    removeService(id) {
+      services = services.filter(srv => srv.id !== id);
+      return services;
+    }
+  };
+}
