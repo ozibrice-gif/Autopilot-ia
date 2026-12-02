@@ -1,0 +1,14 @@
+export default function handler(_req, res) {
+  const hasGeminiKey = Boolean(
+    String(process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim()
+  );
+
+  return res.status(200).json({
+    ok: true,
+    service: 'AUTOPILOT AI API',
+    configured: {
+      geminiApiKey: hasGeminiKey
+    },
+    timestamp: new Date().toISOString()
+  });
+}
